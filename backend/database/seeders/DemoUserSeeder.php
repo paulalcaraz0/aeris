@@ -12,5 +12,8 @@ class DemoUserSeeder extends Seeder
         if (! app()->environment(['local', 'testing'])) {
             throw new \RuntimeException('Demo accounts are restricted to local and testing environments.');
         }
+
+        // Never reset the credentials of an existing account.
+        User::firstOrCreate(['email' => 'admin@example.com'], ['name' => 'Demo Administrator', 'password' => 'password', 'role' => 'admin']);
     }
 }
