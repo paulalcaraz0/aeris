@@ -15,5 +15,6 @@ class DemoUserSeeder extends Seeder
 
         // Never reset the credentials of an existing account.
         User::firstOrCreate(['email' => 'admin@example.com'], ['name' => 'Demo Administrator', 'password' => 'password', 'role' => 'admin']);
+        User::firstOrCreate(['email' => 'user@example.com'], ['name' => 'Demo User', 'password' => 'password', 'role' => 'user']);
     }
 }
