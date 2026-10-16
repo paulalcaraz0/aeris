@@ -1,0 +1,33 @@
+.admin-dashboard { background: #000; font-family: 'Poppins', 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+.admin-dashboard h1, .admin-dashboard .welcome, .admin-dashboard .overview-copy h2, .admin-dashboard .stat-card > strong, .admin-dashboard .donut strong, .admin-dashboard .grid-summary > strong, .admin-dashboard .selected-counts strong { font-family: 'Orbitron', 'Segoe UI', sans-serif; font-weight: 500; }
+.admin-dashboard h1 { font-size: 26px; }
+.admin-dashboard .welcome { font-size: 14px; }
+.admin-dashboard .sidebar { background-size: 100% auto; }
+.admin-dashboard .nav-label { font-size: 9px; font-weight: 500; }
+.admin-dashboard .nav-item { font-size: 11px; }
+.admin-dashboard .nav-item.active, .admin-dashboard .profile strong { font-weight: 600; }
+.admin-dashboard .workspace-content { padding: 38px 48px 36px; }
+.admin-dashboard .overview-copy h2 { font-size: clamp(20px, 1.7vw, 26px); }
+.admin-dashboard .overview-copy > p:not(.eyebrow) { font-size: 11px; }
+.admin-dashboard .overview-art > svg { opacity: .85; }
+.admin-dashboard .overview-art .icon { position: static; inset: auto; width: 17px; height: 17px; opacity: 1; }
+.admin-dashboard .sample-caption { top: 15px; bottom: auto; right: 50%; transform: translateX(50%); white-space: nowrap; }
+.admin-dashboard .stat-card { min-height: 104px; }
+.admin-dashboard .stat-card > strong { font-size: 28px; }
+.admin-dashboard .panel { background: linear-gradient(125deg, #1a1a1a, #1a1a1a 65%, #202020); }
+.admin-dashboard .panel-heading h2 { font-weight: 700; }
+.admin-dashboard .line-chart text { font-family: 'Poppins', 'Segoe UI', sans-serif; }
+.admin-dashboard .count-panel .panel-heading h2 { font-size: 16px; }
+.admin-dashboard .count-comparison { margin: 12px 0; }
+.admin-dashboard #section-overview .traffic-panel .line-chart { height: 180px; min-height: 180px; display: block; }
+.admin-dashboard #section-overview .traffic-panel .line-chart svg { height: 100%; }
+.admin-dashboard #section-overview .chart-legend { margin-top: 12px; }
+.admin-dashboard #section-overview .recent-panel th, .admin-dashboard #section-overview .recent-panel td { padding-left: 8px; padding-right: 8px; }
+.admin-dashboard #section-overview .recent-panel td { padding-top: 10px; padding-bottom: 10px; }
+.admin-dashboard .donut strong { font-size: 21px; }
+.admin-dashboard #section-analyses .selected-counts strong { font-size: 22px; line-height: 1.25; letter-spacing: -.3px; }
+.admin-dashboard #section-analyses .selected-record-meta strong { font-weight: 600; }
+.admin-dashboard #section-areas .area-directory-heading h2, .admin-dashboard #section-areas .resource-card h3 { font-weight: 600; }
+.admin-dashboard #section-areas .area-field input, .admin-dashboard #section-areas .area-field select { font-size: 12px; }
+@media (max-width: 1250px) { .admin-dashboard .workspace-content { padding: 28px; } }
+@media (max-width: 760px) { .admin-dashboard .workspace-content { padding: 22px 16px; }.admin-dashboard h1 { font-size: 23px; }.admin-dashboard .welcome { font-size: 12px; }.admin-dashboard .overview-copy h2 { font-size: 23px; }.admin-dashboard .stat-card { min-height: 117px; }.admin-dashboard .line-chart text { font-size: 14px; }.admin-dashboard .recent-panel table { min-width: 620px; } }
