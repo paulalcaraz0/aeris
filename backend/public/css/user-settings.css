@@ -1,0 +1,24 @@
+/* User settings shares the account controls with the admin workspace. */
+#section-settings .settings-overview { padding:24px; margin-bottom:18px; }
+#section-settings .settings-overview h2 { font-family:Orbitron,sans-serif; font-weight:500; font-size:20px; margin:8px 0; }
+#section-settings .settings-overview p:not(.eyebrow) { margin:0; font-size:11px; }
+#section-settings .settings-panel { padding:24px; }
+#section-settings .settings-heading { margin-bottom:20px; padding-bottom:18px; }
+#section-settings .settings-account { grid-template-columns:minmax(240px,.8fr) minmax(0,1.7fr); gap:28px; }
+#section-settings .settings-profile-form input, #section-settings select { font-size:12px; min-height:38px; }
+#section-settings .settings-profile-form button { min-height:36px; }
+#section-settings .settings-eye { width:88px; height:72px; }
+#section-settings .settings-bottom .settings-panel { margin-bottom:0; }
+.user-settings-save { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:20px; }
+.user-settings-save p { font-size:11px; color:#77737e; }
+.user-settings-save .primary-button { font-size:12px; white-space:nowrap; }
+#settings-message { font-size:12px; margin:0 0 16px; }
+#settings-message:empty { display:none; }
+#section-settings .settings-dialog input { font:400 12px Poppins,sans-serif; }
+#section-settings .settings-dialog h2 { font:700 18px Poppins,sans-serif; }
+.compact-rows #history-rows td { padding-top:9px; padding-bottom:9px; }
+@media(max-width:1100px) { #section-settings .settings-account { grid-template-columns:1fr; gap:16px; } }
+@media(max-width:760px) { #section-settings .settings-overview,#section-settings .settings-panel { padding:20px; } #section-settings .settings-overview h2 { font-size:16px; } #section-settings .settings-eye { width:60px; height:60px; } .user-settings-save { flex-wrap:wrap; } }
+#section-settings .settings-eye { width:110px; height:92px; }
+#section-settings .settings-panel .secondary-button .icon,.user-settings-save .icon { width:16px; height:16px; }
+@media(max-width:760px) { #section-settings .settings-eye { width:60px; height:60px; } }
