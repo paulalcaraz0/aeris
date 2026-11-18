@@ -1,0 +1,55 @@
+@view-transition { navigation: auto; }
+
+/* Only account navigation names the artwork; Home links have no animation. */
+.eye-slide-leaving .artwork .eye,
+.eye-slide-arriving .auth-artwork { view-transition-name: aeris-account-eye; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(root) { animation: none; }
+
+::view-transition-group(aeris-account-eye) {
+    inset: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    transform: none !important;
+    animation: none !important;
+    z-index: 2;
+}
+::view-transition-image-pair(aeris-account-eye) { width: 100%; height: 100%; }
+::view-transition-old(aeris-account-eye) {
+    inset: auto;
+    left: var(--eye-source-left);
+    top: var(--eye-source-top);
+    width: var(--eye-source-width);
+    height: var(--eye-source-height);
+    transform-origin: 50.625% 53.1616%;
+    object-fit: fill;
+    animation: eye-slide-to-account 650ms cubic-bezier(.22, .61, .36, 1) both;
+    mix-blend-mode: normal;
+}
+::view-transition-new(aeris-account-eye) {
+    inset: auto;
+    left: var(--eye-target-left);
+    top: var(--eye-target-top);
+    width: var(--eye-target-width);
+    height: var(--eye-target-height);
+    object-fit: fill;
+    animation: eye-slide-arrival 650ms ease-out both;
+    mix-blend-mode: normal;
+}
+@keyframes eye-slide-to-account {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(var(--eye-slide-x), var(--eye-slide-y)) scale(var(--eye-slide-scale)); opacity: 0; }
+}
+@keyframes eye-slide-arrival { 0%, 80% { opacity: 0; } 100% { opacity: 1; } }
+.eye-slide-arriving::view-transition-new(root) { animation: account-page-reveal 240ms ease-out both; }
+.eye-slide-arriving::view-transition-old(root) { animation: account-page-hide 160ms ease-out both; }
+@keyframes account-page-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes account-page-hide { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; }
+}
