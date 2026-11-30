@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="backend/public/images/about/campus-artwork.png" alt="AERIS campus artwork from the landing page" width="640">
+  <img src="backend/public/images/landing/aeris-preview.jpg" alt="AERIS landing page from the product demo" width="900">
 </p>
 
 [Overview](#overview) · [Core experience](#core-experience) · [Technology](#technology) · [Local installation](#local-installation) · [Deployment](#deployment)
@@ -105,3 +105,17 @@ Keep the worker running at `127.0.0.1:9100`. Set `AI_PROCESSOR_MODE=python-http`
 ## Deployment
 
 The [deployment guide](deploy/README.md) covers PostgreSQL, private video storage, Nginx, and the services for the Python worker and Laravel scheduler.
+
+## Acknowledgments
+
+**Project team**
+
+| Member | Role |
+| --- | --- |
+| [Paul C. Alcaraz](https://github.com/paulalcaraz0) | Project Lead / Full-stack Developer |
+| [Anthonina Dhapniella C. Vael](https://github.com/andavael) | UI/UX Designer / Frontend Developer |
+| [Sophia Loureine M. Bulanadi](https://github.com/loreyn-loreyn) | Backend Developer |
+
+**Course facilitator**
+
+Thank you to John Andrei Barican for guiding the team throughout the course.
