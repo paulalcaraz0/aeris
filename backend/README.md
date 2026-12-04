@@ -11,8 +11,6 @@
 
 This Laravel API provides authentication, aerial video uploads, real YOLOv8 analysis through the local Python worker, 8x8 density grids, historical results, and administrator management. The API defaults to `AI_PROCESSOR_MODE=demo` for local demonstrations; use `python-http` with the YOLO worker for real inference.
 
-See [`docs/backend-api.md`](../docs/backend-api.md) for setup, endpoints, roles, database behavior, and the Python processor contract.
-
 For deployment, follow [`deploy/README.md`](../deploy/README.md). Normal seeding creates monitoring settings only; create your administrator with `php artisan aeris:create-admin`. Local demo users require the explicit `DemoUserSeeder`. The Python worker and `php artisan schedule:work` must both run for background analysis and result collection.
 
 ## About Laravel
