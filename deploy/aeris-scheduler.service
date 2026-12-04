@@ -1,0 +1,19 @@
+[Unit]
+Description=Aeris background result collection scheduler
+After=network.target postgresql.service aeris-yolo.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/aeris/current/backend
+ExecStart=/usr/bin/php /srv/aeris/current/backend/artisan schedule:work
+Restart=always
+RestartSec=5
+KillMode=control-group
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

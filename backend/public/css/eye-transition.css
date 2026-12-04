@@ -1,0 +1,25 @@
+.eye-transition[hidden] { display: none; }
+.skip-eye-intro .eye-transition { display: none; }
+.eye-transition { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; overflow: hidden; background: #000; pointer-events: auto; contain: layout paint; will-change: opacity; }
+.transition-eye { position: relative; width: min(110vw, 1100px); aspect-ratio: 1440 / 854; transform-origin: 50.6% 53.1%; will-change: transform, opacity; }
+.transition-eye > img, .transition-iris img { display: block; width: 100%; height: 100%; max-width: none; }
+/* Isolate the circular iris so the eye outline and reflection stay still. */
+.transition-iris { position: absolute; inset: 0; clip-path: ellipse(11.2% 18.9% at 50.6% 53.1%); transform: translateZ(0); }
+.transition-iris img { transform-origin: 50.6% 53.1%; will-change: transform; }
+.eye-transition.is-running { animation: eye-intro-cover 900ms ease-out both; }
+.is-running .transition-iris img { animation: iris-turn 720ms cubic-bezier(.45, 0, .2, 1) both; }
+.is-running .transition-eye { animation: eye-focus 900ms cubic-bezier(.65, 0, .25, 1) both; }
+@keyframes eye-intro-cover {
+    0%, 78% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+}
+@keyframes iris-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes eye-focus {
+    0% { transform: scale(.96); opacity: 1; }
+    70% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(3.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .eye-transition { display: none; }
+    .eye-transition, .eye-transition * { animation: none !important; }
+}

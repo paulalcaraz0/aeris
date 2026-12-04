@@ -1,0 +1,116 @@
+:root { color-scheme: dark; font-family: Arial, sans-serif; color: #fff; background: #000; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 6px; border-radius: 8px; }
+.landing { min-height: 100svh; display: grid; place-items: center; overflow: hidden; background: #000; }
+.scene { position: relative; isolation: isolate; width: min(100vw, 151.58svh, 1440px); aspect-ratio: 1440 / 950; container-type: inline-size; }
+.artwork { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.artwork img { position: absolute; width: 100%; max-width: none; }
+.glow { bottom: 0; }
+.eye, .trails { top: 6.6cqw; }
+.eye { mask-image: linear-gradient(to bottom, #000 60%, #0003 76%, transparent 83%); }
+.artwork .trails { position: absolute; width: 100%; aspect-ratio: 1440 / 854; }
+.artwork .trails > img { position: static; width: 100%; height: 100%; transform: none; opacity: .45; }
+@property --trails-phase {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+/* Sweep light along the fixed artwork without moving the trail geometry. */
+.trails::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from var(--trails-phase) at 50% 68%, transparent 0deg, #ff303066 20deg, #ff8888 45deg, #fff 65deg, #fff 80deg, transparent 95deg, transparent 180deg, #ff303066 200deg, #ff8888 225deg, #fff 245deg, #fff 260deg, transparent 275deg);
+    mask-image: url('../images/landing/light-trails.png');
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    mix-blend-mode: screen;
+    filter: brightness(1.8) drop-shadow(0 0 6px #ff6666);
+    animation: trails-flow 4s linear infinite;
+}
+@keyframes trails-flow {
+    to { --trails-phase: 360deg; }
+}
+.header { position: absolute; top: 1.74cqw; left: 3.2cqw; right: 3.05cqw; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
+.brand { flex: 0 0 14.86cqw; }
+.navigation { position: relative; flex: 0 0 37.92cqw; height: 2.92cqw; margin-left: 6cqw; display: grid; grid-template-columns: repeat(4, 1fr); }
+.navigation a { display: grid; place-items: center; border-radius: 4px; text-decoration: none; font-size: clamp(12px, 1.05cqw, 15px); color: #ddd; }
+.navigation a[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; }
+.navigation a:hover { background: #ffffff12; }
+.account-actions { display: flex; gap: 1.88cqw; }
+.image-button { display: block; padding: 0; border: 0; background: transparent; text-decoration: none; transition: filter .18s, transform .18s; }
+.image-button:hover { filter: brightness(1.2); transform: translateY(-2px); }
+.account-actions .image-button { width: 9.93cqw; }
+.headline { position: absolute; top: 8.05cqw; left: 50%; transform: translateX(-50%); width: 41.81cqw; margin: 0; }
+.description { position: absolute; top: 20.14cqw; left: 50%; transform: translateX(-50%); width: 64.38cqw; margin: 0; }
+.description span { display: block; text-align: center; font-size: clamp(14px, 1.45cqw, 21px); line-height: 1.4; }
+.cta { position: absolute; bottom: 3.61cqw; left: 50%; width: 38.06cqw; transform: translateX(-50%); }
+.cta:hover { transform: translate(-50%, -2px); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+dialog { color: #fff; background: linear-gradient(145deg,#151515,#0b0b0b 70%); border: 1px solid #552326; border-radius: 22px; width: min(720px, calc(100% - 32px)); padding: 42px; box-shadow: 0 28px 100px #000d,0 0 70px #b8000020; }
+#info-dialog { overflow: hidden; background: radial-gradient(ellipse at 0 0,#52121730,transparent 42%),linear-gradient(145deg,#151515,#0b0b0b 70%); }
+#info-dialog::before { content: ''; position: absolute; top: 0; left: 8%; right: 8%; height: 1px; background: linear-gradient(90deg,transparent,#ff434d99,transparent); }
+dialog::backdrop { background: #000c; backdrop-filter: blur(10px) saturate(.75); }
+dialog h2 { margin: 0 52px 8px 0; font-size: clamp(30px,4vw,42px); letter-spacing: -.035em; }
+dialog p, dialog li { color: #bcbcbc; line-height: 1.6; }
+#info-dialog .dialog-kicker { display: flex; align-items: center; gap: 9px; margin: 0 0 11px; color: #f0525b; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+#info-dialog .dialog-kicker span { width: 7px; height: 7px; border-radius: 50%; background: #f13b46; box-shadow: 0 0 12px #f13b4680; }
+#info-dialog .dialog-intro { margin: 0 0 27px; color: #aaa; font-size: 15px; }
+#info-dialog .workflow-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+#info-dialog .workflow-steps li { position: relative; display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 15px; margin: 0; padding: 16px; border: 1px solid #ffffff12; border-radius: 13px; background: linear-gradient(105deg,#191919,#101010); transition: border-color .2s,background .2s,transform .2s; }
+#info-dialog .workflow-steps li::before { content: ''; position: absolute; inset: 12px auto 12px 0; width: 2px; border-radius: 2px; background: linear-gradient(transparent,#ef202d,transparent); opacity: .45; }
+#info-dialog .workflow-steps li:hover { transform: translateX(3px); border-color: #a53a4055; background: linear-gradient(105deg,#211819,#111); }
+#info-dialog .workflow-number { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #ef202d75; border-radius: 11px; color: #ff626b; background: linear-gradient(145deg,#54141988,#1c1011); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+#info-dialog .workflow-steps strong { display: block; margin-bottom: 3px; color: #f4f4f4; font-size: 16px; font-weight: 600; }
+#info-dialog .workflow-steps p { margin: 0; color: #999; font-size: 13px; }
+#info-dialog .dialog-footnote { display: inline-flex; align-items: center; gap: 9px; margin-top: 23px; padding: 9px 12px; border: 1px solid #ffffff0d; border-radius: 999px; background: #ffffff05; color: #858585; font-size: 10px; letter-spacing: .04em; }
+#info-dialog .dialog-footnote span { width: 18px; height: 1px; background: #e32732; }
+.close-dialog { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #ffffff16; border-radius: 50%; background: #ffffff08; color: #ddd; font-size: 22px; line-height: 1; transition: background .18s,border-color .18s,color .18s; }
+.close-dialog:hover { border-color: #9e3038; background: #b0182226; color: #fff; }
+label { display: block; font-size: 14px; margin: 16px 0 8px; }
+input { width: 100%; border: 1px solid #555; background: #191919; color: #fff; padding: 12px; border-radius: 8px; }
+input:focus { outline: 2px solid #f66; outline-offset: 2px; }
+.submit-button { width: 100%; padding: 13px; border: 0; border-radius: 8px; background: #b60000; color: white; font-weight: 700; }
+.submit-button:disabled { opacity: .6; cursor: wait; }
+#signup-message:empty { display: none; }
+@media (min-width: 641px) {
+    .scene { width: 100%; height: 100svh; aspect-ratio: auto; }
+    .header { top: 2.6svh; left: 5.6cqw; right: 5.6cqw; }
+    .brand { flex-basis: min(14.86cqw, 214px); }
+    .account-actions .image-button { width: min(9.93cqw, 143px); }
+    .headline { top: 12.2svh; width: min(41.81cqw, 64svh); }
+    .description { top: 30.5svh; }
+    .description span { font-size: clamp(14px, min(1.45cqw, 2.3svh), 21px); }
+    .artwork .eye { width: min(100cqw, 160svh); left: 50%; transform: translateX(-50%); top: 9svh; }
+    .trails { top: 9svh; height: 91svh; }
+    .glow { height: 65svh; }
+    .cta { bottom: 5.5svh; width: min(38.06cqw, 58svh); }
+}
+@media (max-width: 640px) {
+    .scene { width: 100%; aspect-ratio: auto; height: max(780px, 100svh); }
+    .header { top: 22px; left: 20px; right: 20px; flex-wrap: wrap; gap: 26px 12px; }
+    .brand { flex-basis: 128px; }
+    .account-actions { gap: 10px; }
+    .account-actions .image-button { width: 76px; }
+    .navigation { order: 3; flex-basis: 100%; margin: 0; height: 30px; }
+    .headline { top: 154px; width: min(88%, 480px); }
+    .description { top: calc(164px + 18.7cqw); width: 86%; text-align: center; }
+    .description img { display: none; }
+    .description span { display: block; font-size: 15px; line-height: 1.6; }
+    .artwork img, .artwork .trails { width: clamp(700px, 230cqw, 1000px); left: 50%; transform: translateX(-50%); }
+    .eye, .trails { top: 230px; }
+    .glow { bottom: 0; }
+    .cta { width: min(86%, 440px); bottom: 40px; }
+    dialog { padding: 30px 22px 24px; border-radius: 18px; }
+    #info-dialog .workflow-steps li { grid-template-columns: 36px minmax(0,1fr); gap: 12px; padding: 13px; }
+    #info-dialog .workflow-number { width: 34px; height: 34px; }
+    #info-dialog .workflow-steps p { font-size: 12px; }
+}
+@media (max-width: 360px) { .header { left: 14px; right: 14px; } .brand { flex-basis: 110px; } .account-actions .image-button { width: 67px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .image-button { transition: none; } .trails::after { animation: none; display: none; } .artwork .trails > img { opacity: 1; } }

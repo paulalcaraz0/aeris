@@ -1,0 +1,23 @@
+/.tmp/
+/.venv*/
+/backend/.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration and runtime data
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.sqlite
+*.sqlite-*
+*.log
+
+# Internal coursework and production materials
+/docs/assignment-tracker.md
+/docs/worksheet-c-*
+/docs/aeris-video-production-brief.md
+/docs/admin-*.png
+/docs/admin-*.jpg
+/docs/user-*.png
