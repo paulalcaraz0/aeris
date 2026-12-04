@@ -18,7 +18,7 @@
   <img src="backend/public/images/landing/aeris-preview.jpg" alt="AERIS landing page from the product demo" width="900">
 </p>
 
-[Overview](#overview) · [Core experience](#core-experience) · [Technology](#technology) · [Local installation](#local-installation) · [Deployment](#deployment) · [Development timeline](#development-timeline)
+[Overview](#overview) · [Core experience](#core-experience) · [Technology](#technology) · [Local installation](#local-installation) · [Deployment](#deployment)
 
 ## Overview
 
@@ -105,18 +105,6 @@ Keep the worker running at `127.0.0.1:9100`. Set `AI_PROCESSOR_MODE=python-http`
 ## Deployment
 
 The [deployment guide](deploy/README.md) covers PostgreSQL, private video storage, Nginx, and the services for the Python worker and Laravel scheduler.
-
-## Development timeline
-
-This public repository is a clean snapshot of an existing course project. The dates below come from the original development history.
-
-| Date | Milestone |
-| --- | --- |
-| September 22, 2026 | Built the initial backend and integrated YOLOv8 for aerial video analysis. |
-| September 28–October 4, 2026 | Built the public landing page and the sign-in and registration screens. |
-| October 7–9, 2026 | Added analysis monitoring, background processing progress, separate pedestrian and vehicle track counts, and the user dashboard. |
-| October 11–13, 2026 | Connected uploads, results, and analysis history to the API, added user settings, and prepared the app for deployment. |
-| December 2, 2026 | Completed the landing page feature cards. |
 
 ## Acknowledgments
 
