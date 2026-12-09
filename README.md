@@ -118,4 +118,4 @@ The [deployment guide](deploy/README.md) covers PostgreSQL, private video storag
 
 **Course facilitator**
 
-Thank you to John Andrei Barican for guiding the team throughout the course.
+Thank you to Mr. John Andrei Barican for guiding the team throughout the course.
